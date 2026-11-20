@@ -14,6 +14,7 @@
       gruco
       # modules
       frp
+      game-panel
       monitoring
       mysql
     ];
