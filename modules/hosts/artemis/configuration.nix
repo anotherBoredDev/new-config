@@ -8,9 +8,12 @@
   };
 
   flake.modules.nixos.artemis = { pkgs, ... }: {
-    imports = [
-      self.modules.nixos.profiles-base
-      self.modules.nixos.gruco
+    imports = with self.modules.nixos; [
+      #core
+      profiles-base
+      gruco
+
+      # modules
     ];
 
     boot.kernelPackages = pkgs.linuxPackages_latest;

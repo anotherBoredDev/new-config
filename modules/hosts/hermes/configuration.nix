@@ -12,6 +12,7 @@
       # core
       profiles-server
       gruco
+      
       # modules
       frp
       monitoring
