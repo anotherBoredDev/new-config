@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosConfigurations.hermes = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.hermes = inputs.nixpkgs-stable.lib.nixosSystem {
     system = "aarch64-linux";
     modules = [
       self.modules.nixos.hermes

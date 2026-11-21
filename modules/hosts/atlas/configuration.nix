@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosConfigurations.atlas = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.atlas = inputs.nixpkgs-stable.lib.nixosSystem {
     system = "x86_64-linux";
     modules = [
       self.modules.nixos.atlas
