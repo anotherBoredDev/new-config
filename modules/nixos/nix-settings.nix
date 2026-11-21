@@ -19,7 +19,7 @@
 
       optimise = {
         automatic = true;
-        dates = [ "12:00" ];
+        dates = [ "weekly" ];
       };
     };
   };
