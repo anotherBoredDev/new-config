@@ -9,9 +9,28 @@
     ];
 
     environment.systemPackages = with pkgs; [
-      btop
       git
+
+      # system monitoing
+      btop
+      duf
+      lsof
+      ncdu
+      pciutils
+      usbutils
+      tree
+
+      # networking
+      curl
+      dnsutils
       wget
+
+      # archives
+      _7zz
+      ripgrep
+      fd
+      zip
+      unzip
     ];
   };
 }
