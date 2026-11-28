@@ -7,5 +7,18 @@
         proton-ge-bin
       ];
     };
+
+    environment.systemPackages = with pkgs; [
+      # launchers
+      faugus-launcher
+      heroic
+
+      # games
+      prismlauncher
+      osu-lazer-bin
+
+      # emulators
+      eden
+    ];
   };
 }
