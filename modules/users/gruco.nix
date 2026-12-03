@@ -1,4 +1,4 @@
-{
+{ self, ... }: {
   flake.modules.nixos.gruco =
     {
       config,
@@ -31,29 +31,46 @@
           default = [ ];
           description = "Additional host-specific groups to append";
         };
+
+        homeModules = lib.mkOption {
+          type = lib.types.listOf lib.types.deferredModule;
+          default = [ ];
+          description = "Home Manager modules to import";
+        };
       };
 
       # Implementation of options
-      config = lib.mkIf cfg.enable {
-        users.users.gruco = {
-          isNormalUser = true;
-          description = "Primary User";
+      config = lib.mkIf cfg.enable (
+        lib.mkMerge [
+          {
+            users.users.gruco = {
+              isNormalUser = true;
+              description = "Primary User";
 
-          # Base groups granted on ALL systems
-          extraGroups = [
-            "wheel"
-          ]
-          # Appended groups for Workstations
-          ++ lib.optionals (cfg.hostType == "workstation") [
-            "networkmanager" # Manage network connections
-          ]
-          # Appended groups for Servers
-          ++ lib.optionals (cfg.hostType == "server") [
-            "systemd-journal" # Read system logs without full root
-          ]
-          # Custom groups passed explicitly by individual hosts
-          ++ cfg.extraGroups;
-        };
-      };
+              # Base groups granted on ALL systems
+              extraGroups = [
+                "wheel"
+              ]
+              # Appended groups for Workstations
+              ++ lib.optionals (cfg.hostType == "workstation") [
+                "networkmanager" # Manage network connections
+              ]
+              # Appended groups for Servers
+              ++ lib.optionals (cfg.hostType == "server") [
+                "systemd-journal" # Read system logs without full root
+              ]
+              # Custom groups passed explicitly by individual hosts
+              ++ cfg.extraGroups;
+            };
+          }
+
+          (lib.mkIf (cfg.hostType == "workstation") {
+            home-manager.users.gruco.imports = [
+              self.modules.homeManager.home-manager
+            ]
+            ++ cfg.homeModules;
+          })
+        ]
+      );
     };
 }
