@@ -12,7 +12,7 @@
       # core
       profiles-server
       gruco
-      
+
       # modules
       frp
       game-panel
