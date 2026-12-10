@@ -18,12 +18,21 @@
         flakePath = "${config.home.homeDirectory}/nixos-config";
       in
       {
+        home.packages = with pkgs; [
+          nixd
+          nixfmt
+        ];
+
         programs.vscodium = {
           enable = true;
 
           profiles.default = {
+            enableUpdateCheck = false;
+            enableExtensionUpdateCheck = false;
+
             extensions = with pkgs.vscode-extensions; [
               jnoortheen.nix-ide
+              mkhl.direnv
             ];
 
             userSettings = {
