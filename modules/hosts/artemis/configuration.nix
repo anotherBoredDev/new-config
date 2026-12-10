@@ -8,23 +8,42 @@
     ];
   };
 
-  flake.modules.nixos.artemis = { pkgs, ... }: {
-    imports = with self.modules.nixos; [
-      #core
-      profiles-workstation
-      gruco
+  flake.modules.nixos.artemis =
+    { pkgs, ... }:
+    let
+      nixosModules = with self.modules.nixos; [
+        #core
+        profiles-workstation
+        gruco
 
-      # modules
-      gaming
-    ];
+        # modules
+        gaming
+      ];
 
-    boot.kernelPackages = pkgs.linuxPackages_latest;
-    hardware.facter.reportPath = ./facter.json;
-    networking.hostName = "artemis"; # Define your hostname.
+      homeManagerModules = with self.modules.homeManager; [
+        browsing
+        development
+      ];
+    in
+    {
+      imports = nixosModules;
 
-    features.gruco.hostType = "workstation";
-    features.gruco.homeModules = with self.modules.homeManager; [
+      boot.kernelPackages = pkgs.linuxPackages_latest;
+      hardware.facter.reportPath = ./facter.json;
+      networking.hostName = "artemis"; # Define your hostname.
 
-    ];
-  };
+      features.gruco.hostType = "workstation";
+      features.gruco.homeModules = homeManagerModules;
+
+      programs.virt-manager.enable = true; # if you use libvirtd on a desktop environment
+      virtualisation.libvirtd = {
+        enable = true;
+        qemu = {
+          package = pkgs.qemu_kvm;
+          swtpm.enable = true;
+        };
+      };
+
+      zramSwap.enable = true;
+    };
 }
