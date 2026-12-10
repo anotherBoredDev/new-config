@@ -1,4 +1,4 @@
-{ self, ... }: {
+{ inputs, self, ... }: {
   flake.modules.nixos.gruco =
     {
       config,
@@ -9,6 +9,10 @@
       cfg = config.features.gruco;
     in
     {
+      imports = [
+        inputs.home-manager.nixosModules.home-manager
+      ];
+
       # Options definitions
       options.features.gruco = {
         enable = lib.mkOption {
