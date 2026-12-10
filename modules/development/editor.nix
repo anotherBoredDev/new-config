@@ -15,7 +15,7 @@
       }:
       let
         hostName = osConfig.networking.hostName;
-        flakePath = "${config.home.homeDirectory}/nixos-config";
+        flakePath = "${config.home.homeDirectory}/new-config";
       in
       {
         home.packages = with pkgs; [
