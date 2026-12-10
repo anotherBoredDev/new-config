@@ -22,5 +22,10 @@
         dates = [ "weekly" ];
       };
     };
+
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
   };
 }
