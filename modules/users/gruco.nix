@@ -49,7 +49,7 @@
           {
             users.users.gruco = {
               isNormalUser = true;
-              description = "Primary User";
+              description = "gruco";
 
               # Base groups granted on ALL systems
               extraGroups = [
