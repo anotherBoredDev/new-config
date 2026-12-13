@@ -22,6 +22,7 @@
       homeManagerModules = with self.modules.homeManager; [
         browsing
         development
+        music
       ];
     in
     {
