@@ -1,5 +1,13 @@
-{
+{ myconf, ... }: {
   flake.modules.nixos.gaming = { pkgs, ... }: {
+    imports = [
+      (myconf.unfree [
+        "steam"
+        "steam-unwrapped"
+        "osu-lazer-bin"
+      ])
+    ];
+
     programs.steam = {
       enable = true;
       extraCompatPackages = with pkgs; [
