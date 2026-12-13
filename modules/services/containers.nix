@@ -1,12 +1,18 @@
 {
   flake.modules.nixos.containers = {
+    virtualisation.oci-containers.backend = "podman";
     virtualisation.podman = {
       enable = true;
-      # Optional: creates a `docker` alias for podman commands
-      dockerCompat = true;
+      dockerCompat = true; # creates a 'docker' alias for podman commands
       defaultNetwork.settings.dns_enabled = true;
+
+      autoPrune = {
+        enable = true;
+        dates = "weekly";
+        flags = [ "--all" ];
+      };
     };
 
-    virtualisation.oci-containers.backend = "podman";
+    systemd.timers.podman-auto-update.wantedBy = [ "timers.target" ];
   };
 }
