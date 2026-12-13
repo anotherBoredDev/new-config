@@ -6,6 +6,7 @@
       nixos-nix-settings
       nixos-system
       tailscale
+      unfree
     ];
 
     environment.systemPackages = with pkgs; [
