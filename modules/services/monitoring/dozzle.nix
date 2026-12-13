@@ -20,7 +20,10 @@
       config = lib.mkIf cfg.enable {
         virtualisation.oci-containers = {
           containers.dozzle = {
-            image = "amir20/dozzle:latest";
+            image = "docker.io/amir20/dozzle:latest";
+            labels = {
+              "io.containers.autoupdate" = "registry";
+            };
             ports = [ "8080:8080" ];
             volumes = [
               "/run/podman/podman.sock:/var/run/docker.sock:ro"

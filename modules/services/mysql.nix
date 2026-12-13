@@ -1,7 +1,10 @@
 {
   flake.modules.nixos.mysql = { config, ... }: {
     virtualisation.oci-containers.containers.mysql = {
-      image = "mysql:9.7";
+      image = "docker.io/mysql:9.7";
+      labels = {
+        "io.containers.autoupdate" = "registry";
+      };
       cmd = [ "--require_secure_transport=ON" ];
       ports = [
         "127.0.0.1:3306:3306" # Reserved for external frp tunnel

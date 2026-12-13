@@ -16,7 +16,10 @@
 
     virtualisation.oci-containers.containers = {
       calagopus-web = {
-        image = "calagopus/panel:aio";
+        image = "docker.io/calagopus/panel:aio";
+        labels = {
+          "io.containers.autoupdate" = "registry";
+        };
         ports = [
           "8000:8000"
           "2022:2022"
@@ -63,7 +66,10 @@
       };
 
       calagopus-db = {
-        image = "calagopus/pgautoupgrade:18-alpine";
+        image = "docker.io/calagopus/pgautoupgrade:18-alpine";
+        labels = {
+          "io.containers.autoupdate" = "registry";
+        };
         environment = {
           TZ = "Europe/Madrid";
           POSTGRES_USER = "panel";
@@ -79,7 +85,10 @@
       };
 
       calagopus-cache = {
-        image = "calagopus/valkey:latest";
+        image = "docker.io/calagopus/valkey:latest";
+        labels = {
+          "io.containers.autoupdate" = "registry";
+        };
         cmd = [
           "--protected-mode"
           "no"
