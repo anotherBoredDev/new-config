@@ -16,6 +16,7 @@
         gruco
 
         # modules
+        development
         gaming
       ];
 
