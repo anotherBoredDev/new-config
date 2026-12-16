@@ -7,11 +7,16 @@
       };
     };
 
-    homeManager.development = {
+    homeManager.development = { pkgs, ... }: {
       imports = [
         self.modules.homeManager.editor
         self.modules.homeManager.git
       ];
+
+      programs.nix-your-shell = {
+        enable = true;
+        enableFishIntegration = true;
+      };
     };
   };
 }
