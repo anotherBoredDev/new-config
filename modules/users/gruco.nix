@@ -3,6 +3,7 @@
     {
       config,
       lib,
+      pkgs,
       ...
     }:
     let
@@ -50,6 +51,7 @@
             users.users.gruco = {
               isNormalUser = true;
               description = "gruco";
+              shell = pkgs.fish;
 
               # Base groups granted on ALL systems
               extraGroups = [
@@ -66,6 +68,8 @@
               # Custom groups passed explicitly by individual hosts
               ++ cfg.extraGroups;
             };
+
+            programs.fish.enable = true;
           }
 
           (lib.mkIf (cfg.hostType == "workstation") {
