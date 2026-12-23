@@ -36,6 +36,7 @@
       features.gruco.hostType = "workstation";
       features.gruco.homeModules = homeManagerModules;
 
+      programs.nh.enable = true;
       programs.virt-manager.enable = true; # if you use libvirtd on a desktop environment
       virtualisation.libvirtd = {
         enable = true;
