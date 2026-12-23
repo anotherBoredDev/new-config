@@ -27,6 +27,9 @@
 
       # emulators
       eden
+
+      # other
+      mangohud
     ];
   };
 }
